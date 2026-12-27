@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Folio</title>
+    <script>
+      // Apply the theme before first paint to avoid a flash.
+      (function () {
+        var m = localStorage.getItem("folio.theme") || "system";
+        var dark = m === "dark" || (m === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        if (localStorage.getItem("folio.sidebar") === "0") document.documentElement.classList.add("no-sidebar");
+        var w = localStorage.getItem("folio.sidebarWidth");
+        if (w) document.documentElement.style.setProperty("--sidebar-w", w + "px");
+      })();
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div id="app">
+      <aside id="sidebar">
+        <div class="sb-head">
+          <div class="ws" id="ws" title="">
+            <span class="ws-badge" id="ws-badge">F</span>
+            <span class="ws-name" id="ws-name">Folio</span>
+          </div>
+          <button class="icon-btn" id="btn-hide-sidebar" title="Hide sidebar (Ctrl+\)"></button>
+        </div>
+        <button class="sb-item sb-action" id="btn-search"><span class="ic" data-icon="search"></span>Search<kbd>Ctrl P</kbd></button>
+        <button class="sb-item sb-action" id="btn-new"><span class="ic" data-icon="plus"></span>New page<kbd>Ctrl N</kbd></button>
+        <div class="sb-section">Pages <span class="count" id="count"></span></div>
+        <div class="sb-filter"><input id="filter" placeholder="Filter pages…" spellcheck="false" /></div>
+        <nav id="tree" aria-label="Pages"></nav>
+        <div class="sb-foot">
+          <button class="sb-item" id="btn-open-file"><span class="ic" data-icon="file"></span>Open file…</button>
+          <button class="sb-item" id="btn-open-folder"><span class="ic" data-icon="folder"></span>Open folder…</button>
+        </div>
+        <div id="resizer" title="Drag to resize"></div>
+      </aside>
+
+      <main id="main">
+        <header id="topbar">
+          <button class="icon-btn" id="btn-show-sidebar" title="Show sidebar (Ctrl+\)"></button>
+          <button class="icon-btn" id="btn-back" title="Back (Alt+←)"></button>
+          <button class="icon-btn" id="btn-fwd" title="Forward (Alt+→)"></button>
+          <div id="crumbs"></div>
+          <div class="spacer"></div>
+          <span id="status"></span>
+          <button class="icon-btn" id="btn-reveal" title="Show in Explorer"></button>
+          <button class="icon-btn" id="btn-theme" title="Theme (Ctrl+Shift+L)"></button>
+        </header>
+        <div id="banner" hidden></div>
+        <div id="scroller">
+          <article id="page" hidden>
+            <section id="props" hidden></section>
+            <div id="editor"></div>
+          </article>
+          <section id="welcome" hidden></section>
+        </div>
+      </main>
+    </div>
+
+    <div id="palette" hidden>
+      <div class="pal-box" role="dialog" aria-label="Search pages">
+        <input id="pal-input" placeholder="Search pages by name or path…" spellcheck="false" />
+        <ul id="pal-list"></ul>
+        <div class="pal-foot"><span>↑↓ navigate</span><span>Enter open</span><span>Esc close</span></div>
+      </div>
+    </div>
+  </body>
+</html>
