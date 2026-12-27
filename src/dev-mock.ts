@@ -2,83 +2,62 @@
 // native backend, using an in-memory folder of sample pages.
 import { mockIPC, mockWindows } from "@tauri-apps/api/mocks";
 
-const ROOT = "C:\\demo\\backlog-app";
+const ROOT = "C:\\demo\\trail-notes";
 const fence = "```";
 const fsMem: Record<string, string> = {
-  [`${ROOT}\\README.md`]: `# Backlog
+  [`${ROOT}\\README.md`]: `# Trail Notes
 
-A light, local kanban and markdown editor over a project's own \`.md\` files, with a side chat that runs your installed Claude Code. One Go binary, about 10–15 MB of memory when idle. Nothing leaves your machine except the chat, which goes through your own \`claude\` login.
+A small demo folder. Every page here is a plain \`.md\` file on disk, edited right where you read it.
 
-## Use it in any project
+## This weekend
 
-${fence}sh
-cd any-project
-backlog              # opens http://127.0.0.1:4747
-backlog --root ../other-project --port 4748 --no-open
+- [x] Check the weather
+- [x] Charge the headlamp
+- [ ] Print the map
+- [ ] Pack **two litres** of water
+
+## Route planner
+
+${fence}js
+// Naismith's rule: 5 km an hour, plus 1 hour per 600 m climbed
+function walkingHours(km, climb) {
+  return km / 5 + climb / 600;
+}
+
+walkingHours(14, 900); // 4.3
 ${fence}
 
-- **Board:** drag cards between columns. Click a chip to set priority or area. Add a card in one line: \`Add supersets #training !p2\`.
-- **Card panel:** click a card. Title, chips and a markdown editor that saves as you type.
-- **Docs:** every \`.md\` under your docs folders, in the same editor.
+| Route | Distance | Climb | Grade |
+| --- | --- | --- | --- |
+| Lake loop | 8 km | 120 m | Easy |
+| Ridge walk | 14 km | 900 m | Hard |
+| Old mill path | 5 km | 60 m | Easy |
 
-Everything is a file. Edits from VS Code, git or Claude show up live.
+> Turn back while it is still a choice.
 
-## Card files
-
-One file per card in the cards folder:
-
-${fence}markdown
----
-title: Add supersets
-status: open
-area: training
-priority: p2
-order: 3
----
-
-Anything in markdown.
-${fence}
-
-## Settings
-
-Optional \`.backlog.yml\` in the project root (these are the defaults):
-
-${fence}yaml
-name: my-project
-cards: backlog
-docs: [docs]
-port: 4747
-columns: [wanted, open, designed, in-progress, awaiting-release, shipped]
-${fence}
-
-- [x] Live reload
-- [ ] Plugins
-
-| Key | Default |
-| --- | --- |
-| port | 4747 |
-| cards | backlog |
-
-> Develop the web app with live reload: run \`backlog --no-open\` in a project, then open [http://localhost:5173](http://localhost:5173).
+Type \`/\` on an empty line to add a heading, list, table or code block.
 `,
-  [`${ROOT}\\backlog\\add-supersets.md`]: `---
-title: Add supersets
-status: open
-area: training
-priority: p2
-source: docs/surfaces/workout.md
-order: 3
-branch: feat/supersets   # optional: pins the branch chip
-tags: [training, ui]
+  [`${ROOT}\\trips\\ridge-walk.md`]: `---
+title: Ridge walk
+status: planned
+date: 2027-04-17
+distance: 14 km
+tags: [hiking, spring]
 ---
 
-# Add supersets
+# Ridge walk
 
-Anything in markdown.
+Start early from the north car park and follow the ridge east.
+
+## Kit
+
+- Waterproof jacket
+- Map and compass
+- Spare socks
 `,
-  [`${ROOT}\\backlog\\onboarding-redesign.md`]: `# Onboarding redesign\n\nNotes go here.\n`,
-  [`${ROOT}\\docs\\surfaces\\workout.md`]: `# Workout surface\n\nDescribe it.\n`,
-  [`${ROOT}\\CHANGELOG.md`]: `# Changelog\n\n## 0.1.0\n\n- First release\n`,
+  [`${ROOT}\\trips\\lake-loop.md`]: `# Lake loop\n\nFlat and quiet.\n`,
+  [`${ROOT}\\gear\\boots.md`]: `# Boots\n\nRe-wax before spring.\n`,
+  [`${ROOT}\\CHANGELOG.md`]: `# Changelog\n\n- Added the ridge walk\n`,
 };
 
 mockWindows("main");
